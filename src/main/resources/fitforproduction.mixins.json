@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "dev.ntmbrutal.fitforproduction.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ChungusMixin",
+    "CombustionEngineMixin",
+    "CondenserMixin",
+    "DieselMixin",
+    "FireboxMixin",
+    "GasTurbineMixin",
+    "HeatBoilerInvoker",
+    "IndustrialTurbineMixin",
+    "LargeTurbineMixin",
+    "ModuleMachineMixin",
+    "OilburnerMixin",
+    "SteamEngineMixin",
+    "StirlingMixin",
+    "WoodBurnerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixinextras": {
+    "minVersion": "0.4.0"
+  }
+}

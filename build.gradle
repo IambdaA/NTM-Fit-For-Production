@@ -1,0 +1,59 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.139'
+}
+
+version = mod_version
+group = 'dev.ntmbrutal'
+base.archivesName = 'fitforproduction-neoforge-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// FTB Chunks' maven is not needed to build: these are hand-written signatures, compile-only, never in the jar.
+sourceSets { stubs { java.srcDir 'src/stubs/java' } }
+
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo(sourceSets.stubs)
+    mods { fitforproduction { sourceSet sourceSets.main } }
+    runs {
+        configureEach {
+            jvmArgument '-Xmx3g'
+        }
+        client {
+            client(); gameDirectory = file('runs/client')
+            if (project.hasProperty('join')) programArguments.addAll('--quickPlayMultiplayer', join, '--username', 'Tester')
+            if (project.hasProperty('solo')) programArguments.addAll('--quickPlaySingleplayer', solo, '--username', 'Tester')
+        }
+        server { server(); gameDirectory = file('runs/server'); programArgument '--nogui' }
+    }
+}
+
+// NTM Continuum and its addons publish their jars as GitHub releases, so Gradle fetches them from there.
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                url = 'https://github.com/Warfactory-Official'
+                patternLayout { artifact '[organisation]/releases/download/v[revision]/[module]-neoforge-[revision]+1.21.1.jar' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup 'NTM-Continuum'; includeGroup 'Golem-Core'; includeGroup 'NTM-Continuum-Space' }
+    }
+}
+
+dependencies {
+    compileOnly sourceSets.stubs.output
+    implementation "NTM-Continuum:hbm:$ntm_version"
+    implementation "Golem-Core:golemcore:$golem_version"
+    // -Pspace runs with NTM: Space too
+    if (project.hasProperty('space')) runtimeOnly "NTM-Continuum-Space:ntmspace:$ntm_space_version"
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+}
+
+processResources {
+    inputs.property 'version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: mod_version) }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar { from('LICENSE') }

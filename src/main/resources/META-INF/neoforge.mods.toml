@@ -1,0 +1,63 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "fitforproduction"
+version = "${version}"
+displayName = "NTM: Fit For Production"
+description = '''NTM Continuum machines run better in proper buildings and worse in bad ones.'''
+
+[[mixins]]
+config = "fitforproduction.mixins.json"
+
+[[dependencies.fitforproduction]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.248,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fitforproduction]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fitforproduction]]
+modId = "golemcore"
+type = "required"
+versionRange = "[1.0.9,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.fitforproduction]]
+modId = "hbm"
+type = "required"
+versionRange = "[1.0.9,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# NTM: Space answers every "does this fire get air?" question itself, so our answer has to come first.
+[[dependencies.fitforproduction]]
+modId = "ntmspace"
+type = "optional"
+versionRange = "[1.0.0,)"
+ordering = "BEFORE"
+side = "BOTH"
+
+[[dependencies.fitforproduction]]
+modId = "ftbchunks"
+type = "optional"
+versionRange = "[2101.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# This mod's old name. Both together would check every machine twice.
+[[dependencies.fitforproduction]]
+modId = "properfactories"
+type = "incompatible"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"

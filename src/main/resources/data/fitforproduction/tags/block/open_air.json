@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#minecraft:leaves",
+    "minecraft:ladder",
+    "minecraft:chain",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:scaffolding",
+    "minecraft:lightning_rod",
+    "minecraft:end_rod",
+    "#minecraft:candles",
+    "minecraft:flower_pot"
+  ]
+}
