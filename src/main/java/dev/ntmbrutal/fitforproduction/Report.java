@@ -3,6 +3,7 @@ package dev.ntmbrutal.fitforproduction;
 import com.hbm.tileentity.network.TileEntityPylonBase;
 import dev.ntmbrutal.fitforproduction.check.Grade;
 import dev.ntmbrutal.fitforproduction.check.Inspection;
+import dev.ntmbrutal.fitforproduction.compat.FactoryThermal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -11,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerLevel;
+import net.neoforged.fml.ModList;
 
 /** The clipboard's words. */
 final class Report {
@@ -35,6 +37,10 @@ final class Report {
         if (machine.smothered) lines.add(Component.translatable("fitforproduction.report.smothered").withStyle(ChatFormatting.RED));
         int left = Accidents.ticksLeft(machine);
         if (left >= 0) lines.add(Component.translatable("fitforproduction.report.accident", Accidents.clock(left)).withStyle(ChatFormatting.RED));
+        if (ModList.get().isLoaded("cold_sweat")) {
+            Component thermal = FactoryThermal.clipboardLine(level, machine);
+            if (thermal != null) lines.add(thermal);
+        }
         return lines;
     }
 

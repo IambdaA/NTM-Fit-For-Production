@@ -102,5 +102,11 @@
   "fitforproduction.line.off": "Shocks are off in the settings",
   "fitforproduction.configuration.powerLines": "Power lines",
   "fitforproduction.configuration.shockStrength": "Strength of shocks (%)",
-  "fitforproduction.configuration.shockMobs": "Shock animals and monsters"
+  "fitforproduction.configuration.shockMobs": "Shock animals and monsters",
+  "fitforproduction.thermal.vented": "Thermal: Well-vented warmth",
+  "fitforproduction.thermal.trapped": "Thermal: Trapped heat (add fresh air vents or chimney)",
+  "fitforproduction.thermal.mild_leak": "Thermal: Mild heat leak",
+  "fitforproduction.thermal.insulated": "Thermal: Insulated containment chamber",
+  "fitforproduction.thermal.breach": "Thermal: Containment breach (heat escaping!)",
+  "fitforproduction.thermal.drafty": "Thermal: Drafty (close walls and roof)"
 }

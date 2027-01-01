@@ -14,6 +14,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
@@ -52,6 +53,12 @@ public final class FitForProduction {
         BlockChanges.onChange(Factories::blockChanged);
         Overlay.register();
         NeoForge.EVENT_BUS.register(Events.class);
+        if (ModList.get().isLoaded("cold_sweat")) {
+            dev.ntmbrutal.fitforproduction.compat.ColdSweatCompat.register();
+        }
+        if (ModList.get().isLoaded("wflib")) {
+            dev.ntmbrutal.fitforproduction.compat.WflibPdaCompat.register();
+        }
     }
 
     private static void carryOverSettings() {

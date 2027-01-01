@@ -287,7 +287,7 @@ public final class Factories {
         return fires;
     }
 
-    List<Machine> near(BlockPos pos, int chunks) {
+    public List<Machine> near(BlockPos pos, int chunks) {
         List<Machine> found = new ArrayList<>();
         ChunkPos at = new ChunkPos(pos);
         for (int x = -chunks; x <= chunks; x++) for (int z = -chunks; z <= chunks; z++) {

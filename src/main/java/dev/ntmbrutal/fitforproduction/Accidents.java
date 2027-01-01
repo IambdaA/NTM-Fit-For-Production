@@ -31,6 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
@@ -87,7 +88,7 @@ public final class Accidents {
             if (machine.warned == 0 && !machine.smothered) return;
             boolean alarmed = machine.warned * 2 >= Config.WARNING_MINUTES.get() * 1200;
             if (alarmed) tell(level, machine, Component.translatable("fitforproduction.warning.over", name(level, machine), Inspector.at(machine.pos))
-                    .withStyle(ChatFormatting.GREEN));
+                    .withStyle(ChatFormatting.GREEN), 0);
             machine.warned = machine.fuming = 0;
             machine.smothered = false;
             WarningData.of(level).save(machine);
@@ -125,7 +126,7 @@ public final class Accidents {
         if (left > half - 20) {
             Component reason = machine.inspection.firstProblem().reason();
             tell(level, machine, Component.translatable(danger.key("warning"), name(level, machine), Inspector.at(machine.pos),
-                    clock(left), reason).withStyle(ChatFormatting.RED));
+                    clock(left), reason).withStyle(ChatFormatting.RED), 1);
         }
         if (Config.SIREN.get() && left % 100 == 0) {
             SoundEvent siren = BuiltInRegistries.SOUND_EVENT.get(SIREN);
@@ -148,7 +149,7 @@ public final class Accidents {
             machine.fuming = 0;
             WarningData.of(level).save(machine);
             tell(level, machine, Component.translatable("fitforproduction.accident.smothered", name(level, machine), Inspector.at(machine.pos))
-                    .withStyle(ChatFormatting.RED));
+                    .withStyle(ChatFormatting.RED), 2);
             return;
         }
         for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, AABB.of(room.bounds))) {
@@ -165,7 +166,7 @@ public final class Accidents {
     private static void burst(ServerLevel level, Machine machine, BlockEntity entity) {
         reset(level, machine);
         tell(level, machine, Component.translatable("fitforproduction.accident.burst", name(level, machine), Inspector.at(machine.pos))
-                .withStyle(ChatFormatting.RED));
+                .withStyle(ChatFormatting.RED), 2);
         if (entity instanceof TileEntityHeatBoiler boiler) {
             // NTM's own burst: it happens when the steam has nowhere to go.
             boiler.tanks[1].setFill(boiler.tanks[1].getMaxFill());
@@ -184,7 +185,7 @@ public final class Accidents {
     private static void leak(ServerLevel level, Machine machine, BlockEntity entity) {
         reset(level, machine);
         tell(level, machine, Component.translatable("fitforproduction.accident.leak", name(level, machine), Inspector.at(machine.pos))
-                .withStyle(ChatFormatting.RED));
+                .withStyle(ChatFormatting.RED), 2);
         if (entity instanceof TileEntityMachineFluidTank tank) tank.explode();
         else if (entity instanceof TileEntityMachineRefinery refinery) refinery.explode();
         breakBuilding(level, machine);
@@ -220,8 +221,14 @@ public final class Accidents {
         return level.getBlockState(machine.pos).getBlock().getName();
     }
 
-    private static void tell(ServerLevel level, Machine machine, Component message) {
+    private static void tell(ServerLevel level, Machine machine, Component message, int severity) {
+        boolean pda = ModList.get().isLoaded("wflib");
         List<ServerPlayer> players = Owners.online(level, machine);
-        for (ServerPlayer player : players) player.sendSystemMessage(message);
+        for (ServerPlayer player : players) {
+            player.sendSystemMessage(message);
+            if (pda) {
+                dev.ntmbrutal.fitforproduction.compat.WflibPdaCompat.alert(player, message, severity);
+            }
+        }
     }
 }
